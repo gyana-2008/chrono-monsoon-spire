@@ -1,0 +1,23 @@
+CHRONO — MOBILE/AUDIO UPDATE
+
+THIS IS A BROWSER GAME, NOT A WINDOWS .EXE INSTALLER.
+
+LOCAL:
+1. Extract the ZIP.
+2. Open CHRONO_BOT_LOADING_FLOW_FIXED/index.html in Chrome or Edge, or double-click START_GAME.bat.
+3. Keep the assets folder next to index.html.
+
+TO UPDATE YOUR RENDER SITE:
+1. Open your GitHub repo: https://github.com/gyana-2008/chrono-monsoon-spire
+2. Replace the existing CHRONO_BOT_LOADING_FLOW_FIXED folder with the folder from this ZIP.
+3. Commit and push to main.
+4. Keep Render settings: Root Directory = CHRONO_BOT_LOADING_FLOW_FIXED; Build Command = echo "No build required"; Publish Directory = .
+5. Wait for Render's latest deployment to show Live, then reload the game URL.
+
+MOBILE:
+- Rotate to landscape for the intended full gameplay view.
+- Tap once anywhere in the intro or game to allow browser audio/fullscreen permissions. There is no separate sound-confirmation button.
+- On supported Android browsers, the first touch requests immersive fullscreen and landscape lock. If the browser refuses, the UI still fits the visible viewport.
+- Use the circular left joystick for movement; the right-side buttons are Jump, Morph, Loop, EMP and Purge.
+
+If your browser shows an older version after the Render deployment is Live, close the old tab and reopen the URL, or clear that site's cached data and reload.
