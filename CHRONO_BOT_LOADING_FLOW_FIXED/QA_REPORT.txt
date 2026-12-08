@@ -1,0 +1,20 @@
+CHRONO MOBILE/AUDIO RELEASE — QA REPORT
+
+STATIC VALIDATION
+- Inline JavaScript extracted from the HTML and passed `node --check`.
+- HTML parsed; no duplicate element IDs found.
+- Stylesheet top-level parsing completed with zero CSS parse-error tokens.
+- All 8 referenced local assets exist under assets/.
+- Intro MP4 fully decoded through FFmpeg without reported decode errors.
+- Intro stream: H.264, 1920x1080, 30 fps, yuv420p; AAC audio; 43.6 seconds; 23,166,170 bytes.
+- ZIP archive integrity and extracted folder structure checked after packaging.
+
+MOBILE CHANGES REVIEWED IN SOURCE
+- VisualViewport width/height/offset-aware sizing and resize/orientation/fullscreen/pageshow listeners.
+- Coarse-pointer landscape and portrait styles for loading, home menu, garage, HUD, joystick and action dock.
+- Touch joystick writes to existing ArrowLeft/ArrowRight/ArrowUp input keys; existing physics update remains in place.
+- Game audio PCM decoding moved into the loading phase; first interaction only resumes AudioContext.
+- Fullscreen/landscape request is guarded and failure-safe.
+
+LIMITATION
+A local Chromium visual smoke run was attempted, but the execution environment blocked navigation to localhost with `net::ERR_BLOCKED_BY_ADMINISTRATOR`. Therefore this report does not claim a successful automated visual run or physical-device test. Please validate on the published Android URL after Render deploys the new commit.

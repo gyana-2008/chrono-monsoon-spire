@@ -1,0 +1,17 @@
+CHRONO — MOBILE GARAGE CLOSE FIX
+
+Scope
+- This update changes only the mobile 3D garage exit interaction.
+- Desktop garage layout and the existing desktop SAVE & EXIT button are preserved.
+- Gameplay physics, controls, rendering, audio, loading, menu, missions and other screens are unchanged.
+
+What changed
+- Added a mobile-only, always-visible EXIT GARAGE button in the top safe-area corner.
+- Wired it to the same close-to-menu action as the existing SAVE & EXIT button.
+- The handler closes the garage and restores the menu before attempting the UI click sound, so a mobile audio-policy error cannot trap the player in the garage.
+- The new button is hidden on desktop and appears only on touch/coarse-pointer devices.
+
+Install
+1. Replace the existing CHRONO_BOT_LOADING_FLOW_FIXED folder in the GitHub repository with this folder.
+2. Commit and push to main. Render should redeploy automatically.
+3. On the phone, refresh the deployed site and open 3D Chassis Garage. The EXIT GARAGE button should stay visible at the top-right.

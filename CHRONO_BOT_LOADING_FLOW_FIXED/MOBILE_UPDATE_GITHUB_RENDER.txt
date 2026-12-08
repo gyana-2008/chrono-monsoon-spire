@@ -1,0 +1,38 @@
+HOW TO PUT THIS UPDATE ON YOUR LIVE RENDER SITE
+
+Your current Render Static Site root directory is CHRONO_BOT_LOADING_FLOW_FIXED. Keep that value.
+
+FASTEST RELIABLE METHOD (Windows + Git):
+1. Download CHRONO_BOT_MOBILE_AUDIO_OPTIMIZED_RELEASE.zip and extract it.
+2. Open PowerShell in the parent folder where you want the repository.
+3. If you do not already have a local clone, run:
+   git clone https://github.com/gyana-2008/chrono-monsoon-spire.git
+4. Open the cloned chrono-monsoon-spire folder.
+5. Rename its existing CHRONO_BOT_LOADING_FLOW_FIXED folder to CHRONO_BOT_LOADING_FLOW_FIXED_backup.
+6. Copy the CHRONO_BOT_LOADING_FLOW_FIXED folder from the extracted update ZIP into the repository root.
+7. In PowerShell, from the repository root, run:
+   git add CHRONO_BOT_LOADING_FLOW_FIXED
+   git commit -m "Optimize CHRONO mobile controls and audio startup"
+   git push origin main
+8. Open Render > your Static Site > Events/Deploys. Wait until the new commit shows Live.
+9. Open the game URL in Chrome on the phone. Close the previous tab first; then reopen the site.
+
+RENDER SETTINGS TO KEEP:
+- Service type: Static Site
+- Branch: main
+- Root Directory: CHRONO_BOT_LOADING_FLOW_FIXED
+- Build Command: echo "No build required"
+- Publish Directory: .
+- Environment Variables: none required
+
+Do not upload the ZIP file itself to the GitHub repository. The folder must contain index.html and assets/ directly.
+
+MOBILE TEST CHECKLIST:
+- Open the game in landscape and tap Skip Intro or let the intro finish.
+- Confirm the three loading posters appear and the progress card stays in view.
+- Confirm the main menu fits without horizontal scrolling.
+- Open Garage and confirm the robot preview remains visible between the two panels.
+- Start a mission. Confirm the circular joystick and five action buttons appear.
+- Move using the joystick, release it, then test Jump, Morph, Loop, EMP and Purge.
+- Tap once during the intro or game if audio is still muted; Chrome requires a user gesture for audible playback.
+- Rotate to portrait and confirm the responsive layout remains usable.

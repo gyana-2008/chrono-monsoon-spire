@@ -1,52 +1,39 @@
-CHRONO — THE MONSOON SPIRE | AAA PRESENTATION BUILD
+CHRONO — THE MONSOON SPIRE
+MOBILE + AUDIO OPTIMIZATION RELEASE
+G.TECH STUDIOS | Mumbai 2099
 
 WHAT CHANGED
-- Added a startup-only fullscreen intro-video stage using assets/chrono_intro.mp4.
-- Added a Skip Intro button and Space/Escape skip behavior. Intro playback is muted-autoplay so no confirmation button is required.
-- Replaced the previous canvas-only loading slideshow with three full-bleed 16:9 image backgrounds and a decode/font readiness progress bar.
-- Progress reflects completion of all three image decode tasks and document font readiness.
-- Added premium layered glass/metal UI styling, textured navigation tiles, subtle menu ambient lighting, and a menu-only canvas lighting pass.
-- Added full-screen image-backed result screens that fade in from black: storm/red failure and nature/gold victory.
+- Mobile landscape and portrait sizing now follows the browser VisualViewport, including its visible width, height and offsets. This helps fit the game between Android browser and system bars.
+- Added adaptive layouts for short landscape phones: loading poster text and the progress card use a compact two-column dock so the bar stays visible.
+- Added responsive portrait layouts for loading, menu and garage.
+- The garage now uses narrow side panels in landscape so the 3D chassis area remains visible; portrait uses a scrollable stacked layout.
+- Replaced the two square left/right movement keys with a circular analog thumbstick. It feeds the same ArrowLeft/ArrowRight input keys, so gameplay movement and physics were not rewritten.
+- Reorganized the mobile action buttons into a compact right-side grid for Jump, Morph, Loop, EMP and Purge.
+- Moved the in-game communication panel above the control dock and reduced mobile HUD overlap.
+- The first mobile tap/key can request browser fullscreen and, where supported, landscape orientation. The game still adapts when the browser declines either request.
+- Audio banks are decoded asynchronously while the visual loading screen is displayed. The first tap only resumes/unlocks the Web Audio context; it no longer performs the large decode during the intro.
+- Intro video re-encoded as H.264/AAC, 1920x1080, 30 fps with fast-start metadata. Duration 43.6 seconds.
 
-PRESERVED
-- Existing single game animation loop, canvas world renderer, procedural level generation, biome data, player controls, movement, gravity, collision/update logic, morphing, EMP, Ghost Echo, garage, briefing, HUD, scoring and mission progression.
-- Existing audio engine and in-game sound effects.
+GAME FLOW
+Fresh launch -> intro video -> three loading posters + progress -> main menu -> game.
+The intro is muted for autoplay compatibility. Browsers require a user gesture before audible media/Web Audio can play; the first tap/key unlocks sound automatically, without a separate audio confirmation button.
 
-ASSET NOTES
-- Three loading images are supplied as 1920x1080 PNG files. The source artwork was 1672x941 (16:9); it has been upscaled with Lanczos and restrained sharpening, not cropped or stretched.
-- The third loading image is the standalone Chrono key-art poster; its title treatment is part of that source image.
-- All paths are relative to index.html and work in the included assets folder.
+LOCAL TEST
+1. Extract the ZIP while preserving this folder and its assets subfolder.
+2. Open index.html in Chrome or Edge, or use START_GAME.bat on Windows.
+3. Keep assets/ beside index.html. Do not rename/move any asset.
+4. On a phone, use the hosted HTTPS URL for best video and audio compatibility.
 
-RUN LOCALLY
-1. Extract the ZIP while preserving its folder structure.
-2. Open index.html in a current version of Chrome or Edge.
-3. The intro starts muted automatically; ordinary browser interaction can unlock its soundtrack. The loader then runs automatically.
+RENDER UPDATE (IMPORTANT)
+The existing Render Static Site is configured to publish the repository folder:
+CHRONO_BOT_LOADING_FLOW_FIXED
+Keep that Root Directory, Build Command `echo "No build required"`, and Publish Directory `.`.
+To update the live site:
+1. Extract this ZIP.
+2. In your local clone of https://github.com/gyana-2008/chrono-monsoon-spire, replace the existing CHRONO_BOT_LOADING_FLOW_FIXED folder with this folder from the ZIP.
+3. Commit and push the replacement to the main branch.
+4. Render should automatically build the new commit. Confirm the deploy is Live before testing the URL.
+Do not upload the ZIP itself into the publish directory; the folder must contain index.html and assets/.
 
-DEPLOY
-- Netlify: drag the extracted project folder into Netlify Drop, or connect the folder's Git repository.
-- Render: create a Static Site from the repository; publish directory is "." and no build is required.
-- Keep the assets folder beside index.html. Do not upload index.html by itself.
-
-TESTING
-- Static JavaScript syntax and HTML structure are checked in this build step. Browser playback still depends on the user's browser autoplay policy and local media support.
-
-VALIDATION NOTE
-- The final inline JavaScript passed `node --check`.
-- All referenced video/image asset paths were verified in the release folder; all three loading PNGs are 1920x1080.
-- A full automated browser visual run could not be completed in this environment because Chromium navigation was blocked by its execution policy. Please do the first visual run in your local Edge/Chrome after extraction.
-
-STARTUP HANDOFF FIX
-- Intro video starts automatically in muted mode so browser autoplay restrictions do not block the sequence.
-- The separate “PLAY CINEMATIC WITH SOUND” prompt has been removed.
-- The first ordinary click, tap, or key press attempts to unlock the video's soundtrack when the browser permits it.
-- When the video ends or is skipped, the loading screen starts automatically.
-- If the video asset is missing, unsupported, or cannot start, the game automatically falls through to loading rather than getting stuck.
-- The loading screen is mandatory: after all poster assets decode, it replays all three posters for 4.2 seconds each before the main menu can appear.
-
-MANDATORY LOADING HANDOFF REPAIR
-- The loading UI is promoted above the intro and menu in the screen stack.
-- Starting the loader explicitly hides the home menu before showing loading art.
-- The loader cannot finish before all image-decode attempts and font readiness have settled.
-- After readiness, each of the three loading posters is shown for 4.2 seconds (12.6 seconds total).
-- The loader cannot be skipped by Space or an old optional skip control.
-- Only the loader's completion routine can reveal the home menu.
+PRESERVATION
+This pass changes responsive presentation, the touch input bridge, visible viewport sizing, audio initialization timing and intro media encoding. The existing game movement/physics, collision, level progression, missions, garage options, morphing, EMP, Ghost Echo and original keyboard bindings are retained.
